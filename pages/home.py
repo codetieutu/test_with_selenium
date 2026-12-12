@@ -2,10 +2,11 @@ import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from config import BASE_URL
 
 
 class HomePage:
-    URL = "file:///C:/NHA/kiem_thu_phan_mem/demo-store/index.html"
+    URL = BASE_URL
     ACTION_DELAY = 0.7
 
     ACCOUNT = (By.ID, "account-link")
@@ -31,7 +32,7 @@ class HomePage:
         return self
 
     def openLogin(self):
-        if not self.driver.current_url.startswith("file://"):
+        if self.driver.current_url != self.URL:
             self.open()
         self.driver.find_element(*self.ACCOUNT).click()
         self.wait.until(EC.visibility_of_element_located(self.USERNAME))

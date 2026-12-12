@@ -2,36 +2,17 @@ import re
 import pytest
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from checkout_data import (
+    INVALID_FIELD_CASES,
+    REQUIRED_FIELD_ERRORS,
+    VALID_CHECKOUT_CASES,
+    make_data,
+)
 from pages.checkout_page import CheckoutPage
 
 
-VALID_CHECKOUT_DATA = {
-    "full-name": "Nguyen Duc Ha Nha",
-    "address": "33 Nam Cao, Hòa Khánh",
-    "city": "Đà Nẵng",
-    "zip": "650000",
-    "country": "Vietnam",
-    "card-number": "4111-1111-1111-1111",
-    "card-name": "NGUYEN DUC HA NHA",
-    "expiry": "12/29",
-    "cvv": "840",
-}
-
-
-def make_data(**overrides):
-    data = VALID_CHECKOUT_DATA.copy()
-    data.update(overrides)
-    return data
-
-
 # ---------- Nhóm 1: Thanh toán hợp lệ ----------
-@pytest.mark.parametrize("overrides", [
-    {},
-    {"card-number": "4111 1111 1111 1111", "cvv": "1234"},
-    {"full-name": "Nguyễn Văn Á-B.", "card-name": "O'Connor Jr."},
-    {"card-number": "1234567890123"},       # biên dưới: 13 chữ số
-    {"card-number": "1234567890123456789"}, # biên trên: 19 chữ số
-])
+@pytest.mark.parametrize("overrides", VALID_CHECKOUT_CASES)
 def test_tc01_checkout_thanh_cong(driver, overrides):
     page = CheckoutPage(driver).open_after_login()
     page.fill_form(make_data(**overrides))
@@ -64,18 +45,7 @@ def test_tc03_checkout_bo_trong_tat_ca_truong(driver):
     page = CheckoutPage(driver).open_after_login()
     page.place_order()
 
-    expected_required = {
-        "full-name": "Full Name is required.",
-        "address": "Address is required.",
-        "city": "City is required.",
-        "zip": "ZIP Code is required.",
-        "country": "Country is required.",
-        "card-number": "Card Number is required.",
-        "card-name": "Name on Card is required.",
-        "expiry": "Expiry Date is required.",
-        "cvv": "CVV is required.",
-    }
-    for field_id, msg in expected_required.items():
+    for field_id, msg in REQUIRED_FIELD_ERRORS.items():
         assert page.get_field_error(field_id) == msg
         assert page.has_input_error(field_id)
 
@@ -85,41 +55,7 @@ def test_tc03_checkout_bo_trong_tat_ca_truong(driver):
 
 
 # ---------- Nhóm 3: Kiểm tra quy tắc validate từng trường ----------
-@pytest.mark.parametrize("field_id, bad_value, expected_error", [
-    # Full Name & Name on Card
-    ("full-name", "A", "Full Name must contain only valid letters (no numbers or special characters)."),
-    ("full-name", "Nguyen 123", "Full Name must contain only valid letters (no numbers or special characters)."),
-    ("full-name", "Nguyen@A", "Full Name must contain only valid letters (no numbers or special characters)."),
-    ("full-name", "---", "Full Name must contain only valid letters (no numbers or special characters)."),
-    ("card-name", "B", "Name on Card must contain only valid letters (no numbers or special characters)."),
-    ("card-name", "User99", "Name on Card must contain only valid letters (no numbers or special characters)."),
-
-    # Address / City / Country (chỉ khoảng trắng)
-    ("address", "   ", "Address is required."),
-    ("city", "   ", "City is required."),
-    ("country", "   ", "Country is required."),
-
-    # ZIP Code
-    ("zip", "70000A", "ZIP Code must contain digits only."),
-    ("zip", "700-00", "ZIP Code must contain digits only."),
-
-    # Card Number
-    ("card-number", "4111-1111-ABCD-1111", "Card Number must contain only digits (spaces or hyphens allowed)."),
-    ("card-number", "123456789012", "Card Number must be between 13 and 19 digits."),
-    ("card-number", "12345678901234567890", "Card Number must be between 13 and 19 digits."),
-
-    # Expiry Date
-    ("expiry", "1229", "Expiry Date must be in MM/YY format."),
-    ("expiry", "1/29", "Expiry Date must be in MM/YY format."),
-    ("expiry", "00/29", "Expiry month must be between 01 and 12."),
-    ("expiry", "13/29", "Expiry month must be between 01 and 12."),
-    ("expiry", "01/20", "Card has expired. Please use a valid expiry date."),
-
-    # CVV
-    ("cvv", "12", "CVV must be 3 or 4 digits."),
-    ("cvv", "12345", "CVV must be 3 or 4 digits."),
-    ("cvv", "12a", "CVV must be 3 or 4 digits."),
-])
+@pytest.mark.parametrize("field_id, bad_value, expected_error", INVALID_FIELD_CASES)
 def test_tc04_checkout_validate_tung_truong(driver, field_id, bad_value, expected_error):
     page = CheckoutPage(driver).open_after_login()
     page.fill_form(make_data(**{field_id: bad_value}))

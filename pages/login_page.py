@@ -1,10 +1,11 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from config import BASE_URL
 
 
 class LoginPage:
-    URL = "file:///C:/NHA/kiem_thu_phan_mem/demo-store/index.html"          # đổi theo trang của bạn
+    URL = BASE_URL
 
     USERNAME = (By.ID, "username")
     PASSWORD = (By.ID, "password")
