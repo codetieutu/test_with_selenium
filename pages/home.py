@@ -2,7 +2,7 @@ import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from config import BASE_URL
+from config import BASE_URL, is_headless
 
 
 class HomePage:
@@ -23,18 +23,28 @@ class HomePage:
         self.wait = WebDriverWait(driver, 10)
 
     def pause(self, seconds=None):
+        if is_headless():
+            return
         time.sleep(self.ACTION_DELAY if seconds is None else seconds)
 
     def open(self):
         self.driver.get(self.URL)
-        self.wait.until(EC.element_to_be_clickable(self.ACCOUNT))
+        self.wait.until(EC.presence_of_element_located(self.ACCOUNT))
         self.pause()
         return self
+
+    def click_element(self, locator):
+        el = self.wait.until(EC.presence_of_element_located(locator))
+        size = el.size
+        if el.is_displayed() and size.get("width", 0) > 0 and size.get("height", 0) > 0:
+            el.click()
+        else:
+            self.driver.execute_script("arguments[0].click();", el)
 
     def openLogin(self):
         if self.driver.current_url != self.URL:
             self.open()
-        self.driver.find_element(*self.ACCOUNT).click()
+        self.click_element(self.ACCOUNT)
         self.wait.until(EC.visibility_of_element_located(self.USERNAME))
         self.pause()
         return self

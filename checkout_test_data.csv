@@ -1,0 +1,39 @@
+case_id,test_type,description,full-name,address,city,zip,country,card-number,card-name,expiry,cvv,target_field,expected_error
+TC01_01,valid,Thanh toán hợp lệ với dữ liệu chuẩn,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,,
+TC01_02,valid,Thanh toán hợp lệ với thẻ khoảng trắng và CVV 4 số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111 1111 1111 1111,NGUYEN DUC HA NHA,12/29,1234,,
+TC01_03,valid,Thanh toán hợp lệ với tên Unicode và ký tự hợp lệ,Nguyễn Văn Á-B.,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,O'Connor Jr.,12/29,840,,
+TC01_04,valid,Thanh toán hợp lệ với số thẻ biên dưới 13 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,1234567890123,NGUYEN DUC HA NHA,12/29,840,,
+TC01_05,valid,Thanh toán hợp lệ với số thẻ biên trên 19 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,1234567890123456789,NGUYEN DUC HA NHA,12/29,840,,
+TC03_01,required,Bỏ trống trường Full Name,,,,,,,,,,full-name,Full Name is required.
+TC03_02,required,Bỏ trống trường Address,,,,,,,,,,address,Address is required.
+TC03_03,required,Bỏ trống trường City,,,,,,,,,,city,City is required.
+TC03_04,required,Bỏ trống trường ZIP Code,,,,,,,,,,zip,ZIP Code is required.
+TC03_05,required,Bỏ trống trường Country,,,,,,,,,,country,Country is required.
+TC03_06,required,Bỏ trống trường Card Number,,,,,,,,,,card-number,Card Number is required.
+TC03_07,required,Bỏ trống trường Name on Card,,,,,,,,,,card-name,Name on Card is required.
+TC03_08,required,Bỏ trống trường Expiry Date,,,,,,,,,,expiry,Expiry Date is required.
+TC03_09,required,Bỏ trống trường CVV,,,,,,,,,,cvv,CVV is required.
+TC04_01,invalid_field,Full Name chỉ có 1 ký tự,A,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,full-name,Full Name must contain only valid letters (no numbers or special characters).
+TC04_02,invalid_field,Full Name chứa chữ số,Nguyen 123,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,full-name,Full Name must contain only valid letters (no numbers or special characters).
+TC04_03,invalid_field,Full Name chứa ký tự đặc biệt,Nguyen@A,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,full-name,Full Name must contain only valid letters (no numbers or special characters).
+TC04_04,invalid_field,Full Name chỉ có dấu gạch ngang,---,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,full-name,Full Name must contain only valid letters (no numbers or special characters).
+TC04_05,invalid_field,Name on Card chỉ có 1 ký tự,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,B,12/29,840,card-name,Name on Card must contain only valid letters (no numbers or special characters).
+TC04_06,invalid_field,Name on Card chứa chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,User99,12/29,840,card-name,Name on Card must contain only valid letters (no numbers or special characters).
+TC04_07,invalid_field,Address chỉ chứa khoảng trắng,Nguyen Duc Ha Nha,"   ",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,address,Address is required.
+TC04_08,invalid_field,City chỉ chứa khoảng trắng,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh","   ",650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,city,City is required.
+TC04_09,invalid_field,Country chỉ chứa khoảng trắng,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,"   ",4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,country,Country is required.
+TC04_10,invalid_field,ZIP Code chứa chữ cái,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,70000A,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,zip,ZIP Code must contain digits only.
+TC04_11,invalid_field,ZIP Code chứa dấu gạch ngang,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,700-00,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,840,zip,ZIP Code must contain digits only.
+TC04_12,invalid_field,Card Number chứa chữ cái,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-ABCD-1111,NGUYEN DUC HA NHA,12/29,840,card-number,Card Number must contain only digits (spaces or hyphens allowed).
+TC04_13,invalid_field,Card Number dưới biên 12 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,123456789012,NGUYEN DUC HA NHA,12/29,840,card-number,Card Number must be between 13 and 19 digits.
+TC04_14,invalid_field,Card Number vượt biên 20 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,12345678901234567890,NGUYEN DUC HA NHA,12/29,840,card-number,Card Number must be between 13 and 19 digits.
+TC04_15,invalid_field,Expiry Date thiếu dấu gạch chéo,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,1229,840,expiry,Expiry Date must be in MM/YY format.
+TC04_16,invalid_field,Expiry Date tháng chỉ có 1 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,1/29,840,expiry,Expiry Date must be in MM/YY format.
+TC04_17,invalid_field,Expiry Date tháng bằng 00,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,00/29,840,expiry,Expiry month must be between 01 and 12.
+TC04_18,invalid_field,Expiry Date tháng lớn hơn 12,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,13/29,840,expiry,Expiry month must be between 01 and 12.
+TC04_19,invalid_field,Expiry Date thẻ đã hết hạn,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,01/20,840,expiry,Card has expired. Please use a valid expiry date.
+TC04_20,invalid_field,CVV dưới biên 2 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,12,cvv,CVV must be 3 or 4 digits.
+TC04_21,invalid_field,CVV vượt biên 5 chữ số,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,12345,cvv,CVV must be 3 or 4 digits.
+TC04_22,invalid_field,CVV chứa chữ cái,Nguyen Duc Ha Nha,"33 Nam Cao, Hòa Khánh",Đà Nẵng,650000,Vietnam,4111-1111-1111-1111,NGUYEN DUC HA NHA,12/29,12a,cvv,CVV must be 3 or 4 digits.
+TC06_01,cart_qty_guard,Nhập số lượng 0 trong giỏ hàng tự động reset về 1,,,,,,,,,,0,1
+TC06_02,cart_qty_guard,Nhập số lượng âm (-5) trong giỏ hàng tự động reset về 1,,,,,,,,,,-5,1

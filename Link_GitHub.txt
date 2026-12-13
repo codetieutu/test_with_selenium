@@ -1,0 +1,11 @@
+Repository GitHub:
+https://github.com/codetieutu/test_with_selenium
+
+Lịch sử chạy kiểm thử tự động (GitHub Actions):
+https://github.com/codetieutu/test_with_selenium/actions
+
+Badge trạng thái CI/CD (Markdown):
+[![Selenium Checkout Tests](https://github.com/codetieutu/test_with_selenium/actions/workflows/selenium-test.yml/badge.svg)](https://github.com/codetieutu/test_with_selenium/actions/workflows/selenium-test.yml)
+
+URL ảnh Badge trực tiếp:
+https://github.com/codetieutu/test_with_selenium/actions/workflows/selenium-test.yml/badge.svg
